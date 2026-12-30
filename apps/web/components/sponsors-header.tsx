@@ -2,6 +2,7 @@ import Image from "next/image"
 
 import { cn } from "../lib/cn"
 import FlexHeading from "./flex-heading"
+import { Marquee } from "./marquee"
 
 type SponsorsHeaderProps = {
 	title: string
@@ -64,7 +65,7 @@ export default function SponsorsHeader({ title, background, foreground, sponsors
 					text={title}
 					className={cn("font-bold text-center text-6xl uppercase text-[#fece1d] whitespace-nowrap shrink-0")}
 				/>
-				<div className={cn("w-max flex flex-row items-center mt-60 animate-marquee")}>
+				<Marquee className="mt-40 -mx-5">
 					{[...sponsors, ...sponsors].map((sponsor, i) => (
 						<Image
 							src={sponsor.image.url}
@@ -77,7 +78,7 @@ export default function SponsorsHeader({ title, background, foreground, sponsors
 							key={sponsor.name + i}
 						/>
 					))}
-				</div>
+				</Marquee>
 			</div>
 		</>
 	)
