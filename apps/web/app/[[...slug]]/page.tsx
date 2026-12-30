@@ -8,10 +8,12 @@ import type { PageSlugsQuery, PagesQuery } from "../../types/generated/graphql"
 
 import Content from "../../components/content"
 import Header from "../../components/header"
+import JsonLd from "../../components/json-ld"
 import SponsorsHeader from "../../components/sponsors-header"
 import TeamGroup from "../../components/team-group"
 import { capitalize } from "../../lib/capitalize"
 import env from "../../lib/env"
+import { pageJsonLd } from "../../lib/json-ld"
 import { openGraphBase } from "../../lib/metadata"
 import { PagesDocument, PageSlugsDocument } from "../../types/generated/graphql"
 import { getClient, query } from "../apollo-client"
@@ -61,17 +63,19 @@ export async function generateMetadata({
 		return {}
 	}
 
+	const path = id === "home" ? "/" : `/${id}`
+
 	return {
 		title: capitalize(pageData.title),
 		description: pageData.description,
 		metadataBase: new URL(env.DOMAIN),
 		alternates: {
-			canonical: "/",
+			canonical: path,
 		},
 		openGraph: {
 			title: capitalize(pageData.title),
 			description: pageData.description,
-			url: `/${id ?? ""}`,
+			url: path,
 			images: [{
 				url: `/api/og?slug=${id}`,
 				width: 1200,
@@ -101,8 +105,27 @@ export default async function Page({ params }: PageProps) {
 
 	const pageData = await getPage(id)
 
+	if (!pageData)
+		notFound()
+
+	const members = pageData?.sections.flatMap(section =>
+		section?.__typename === "ComponentSectionsTeamSection"
+			? section.groups.flatMap(g => (g ? g.members.filter(m => m !== null) : []))
+			: [],
+	) ?? []
+
 	return (
 		<>
+			{pageData && (
+				<JsonLd
+					data={pageJsonLd({
+						slug: id,
+						title: capitalize(pageData.title),
+						description: pageData.description,
+						members,
+					})}
+				/>
+			)}
 			{
 				pageData
 				&& pageData.sections.filter(x => x !== null && x.__typename !== "Error").map((section, i) => (

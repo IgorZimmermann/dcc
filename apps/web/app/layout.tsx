@@ -11,6 +11,8 @@ import Navbar from "../components/navbar"
 import { cn } from "../lib/cn"
 import { NavigationDocument } from "../types/generated/graphql"
 import { query } from "./apollo-client"
+import JsonLd from "../components/json-ld"
+import { siteJsonLd } from "../lib/json-ld"
 
 const din = localFont({
 	src: [
@@ -62,6 +64,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 	return (
 		<html lang="en" className="antialiased">
 			<body className={cn(din.variable, "min-h-dvh")}>
+				{navigationData.data?.navigation && (
+					<JsonLd
+						data={siteJsonLd({
+							email: navigationData.data.navigation.email.address,
+							socials: navigationData.data.navigation.socials.filter(x => x !== null),
+							motto: navigationData.data.navigation.motto,
+						})}
+					/>
+				)}
 				{navigationData.data && navigationData.data.navigation && (
 					<Navbar
 						email={navigationData.data.navigation.email.address}
