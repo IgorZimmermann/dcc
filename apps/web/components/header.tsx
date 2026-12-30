@@ -51,6 +51,7 @@ export default function Header({ title, background, foreground, index }: HeaderP
 			<div
 				className={cn("relative flex justify-center items-center h-dvh w-full px-5 -mt-[100dvh] snap-start")}
 				style={{ zIndex: zIndex + 1 }}
+				headingoffset={1}
 			>
 				<FlexHeading
 					text={title}

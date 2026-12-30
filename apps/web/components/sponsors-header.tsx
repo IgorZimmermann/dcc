@@ -60,6 +60,7 @@ export default function SponsorsHeader({ title, background, foreground, sponsors
 			<div
 				className={cn("relative flex flex-col justify-center overflow-x-hidden h-dvh w-full px-5 -mt-[100dvh] snap-start")}
 				style={{ zIndex: zIndex + 1 }}
+				headingoffset={1}
 			>
 				<FlexHeading
 					text={title}

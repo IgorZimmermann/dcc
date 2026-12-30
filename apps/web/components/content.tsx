@@ -24,6 +24,7 @@ export default function Content({ title, text, index, action }: ContentProps) {
 				"snap-start",
 			)}
 			style={{ zIndex }}
+			headingoffset={2}
 		>
 			<FlexHeading className={cn("whitespace-nowrap uppercase text-[#fece1d]")} text={title} />
 			{/* eslint-disable-next-line react/dom-no-dangerously-set-innerhtml */}

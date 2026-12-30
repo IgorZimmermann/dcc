@@ -28,6 +28,7 @@ export default function TeamGroup({ title, members, index }: TeamGroupProps) {
 				"bg-[rgba(60,60,60,0.20)] backdrop-blur-lg",
 			)}
 			style={{ zIndex }}
+			headingoffset={1}
 		>
 			<div
 				className={
