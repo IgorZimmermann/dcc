@@ -17,7 +17,9 @@ type TeamGroupProps = {
 }
 
 export default function TeamGroup({ title, members, index }: TeamGroupProps) {
-	const zIndex = index * 10
+	const zIndex = index * 10 + 7
+
+	const noPortraitColumnCount = 5
 
 	return (
 		<div
@@ -61,7 +63,7 @@ export default function TeamGroup({ title, members, index }: TeamGroupProps) {
 						className={cn("h-dvh flex flex-col justify-end items-center relative")}
 						key={member.name + title}
 					>
-						<div className={cn("flex flex-col items-center gap-0")}>
+						<div className={cn("flex flex-col items-center gap-0 -mb-10")}>
 							<span className={cn("text-4xl uppercase text-[#fece1d]")}>{member.name}</span>
 							{member.title && <span className={cn("uppercase")}>{member.title}</span>}
 						</div>
@@ -74,19 +76,22 @@ export default function TeamGroup({ title, members, index }: TeamGroupProps) {
 						/>
 					</div>
 				))}
-				{Array.from({ length: Math.ceil(members.filter(m => m.portrait === null).length / 3) }, (_, i) => {
-					const membersGroup = members.filter(m => m.portrait === null).slice(i * 3, i * 3 + 3)
+				{Array.from({
+					length: Math.ceil(
+						members.filter(m => m.portrait === null).length / noPortraitColumnCount,
+					),
+				}, (_, i) => {
+					const membersGroup = members.filter(m => m.portrait === null)
+						.slice(i * noPortraitColumnCount, (i + 1) * noPortraitColumnCount)
 					return (
 						<div
 							key={`${title}no_portrait${i}`}
-							className={cn("col-span-2 grid grid-cols-subgrid")}
+							className={cn("h-dvh flex flex-col justify-center items-center gap-10 px-10")}
 						>
 							{membersGroup.map(member => (
-								<div key={title + member.name} className={cn("px-10 py-20")}>
-									<div className={cn("flex flex-col items-center gap-0")}>
-										<span className={cn("text-4xl uppercase text-[#fece1d]")}>{member.name}</span>
-										{member.title && <span className={cn("uppercase")}>{member.title}</span>}
-									</div>
+								<div key={title + member.name} className={cn("flex flex-col items-center gap-0 text-center")}>
+									<span className={cn("text-4xl uppercase text-[#fece1d]")}>{member.name}</span>
+									{member.title && <span className={cn("uppercase")}>{member.title}</span>}
 								</div>
 							))}
 						</div>
