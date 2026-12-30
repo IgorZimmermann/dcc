@@ -63,7 +63,7 @@ export default function TeamGroup({ title, members, index }: TeamGroupProps) {
 						className={cn("h-dvh flex flex-col justify-end items-center relative")}
 						key={member.name + title}
 					>
-						<div className={cn("flex flex-col items-center gap-0 -mb-10")}>
+						<div className={cn("flex flex-col items-center gap-0")}>
 							<span className={cn("text-4xl uppercase text-[#fece1d]")}>{member.name}</span>
 							{member.title && <span className={cn("uppercase")}>{member.title}</span>}
 						</div>
@@ -72,7 +72,7 @@ export default function TeamGroup({ title, members, index }: TeamGroupProps) {
 							alt={`${member.name} portrait`}
 							height={2000}
 							width={1500}
-							className={cn("w-auto h-auto max-h-[50svh]")}
+							className={cn("w-auto h-auto max-h-[50svh] origin-bottom scale-135")}
 						/>
 					</div>
 				))}
